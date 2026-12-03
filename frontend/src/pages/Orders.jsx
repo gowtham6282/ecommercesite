@@ -1,0 +1,6 @@
+import { useEffect,useState } from 'react'; import { Link,useLocation } from 'react-router-dom'; import api from '../api';
+export default function Orders(){
+ const [orders,setOrders]=useState([]); const [error,setError]=useState(''); const loc=useLocation();
+ useEffect(()=>{api.get('/orders/mine').then(r=>setOrders(r.data)).catch(e=>setError(e.response?.data?.message||'Please sign in to view orders'));},[]);
+ return <main className="page"><small className="eyebrow">YOUR ACCOUNT</small><h2>Order history</h2>{loc.state?.placed&&<div className="success">Your order has been placed successfully. Order ID: {loc.state.placed}</div>}{error&&<p className="notice">{error}</p>}{!error&&!orders.length?<div className="empty"><p>No orders yet.</p><Link to="/" className="primary-btn inline-btn">Start shopping</Link></div>:orders.map(o=><article className="order-card" key={o._id}><div className="order-head"><span>ORDER PLACED<br/><b>{new Date(o.createdAt).toLocaleDateString()}</b></span><span>ORDER TOTAL<br/><b>₹{o.totalPrice.toLocaleString('en-IN')}</b></span><span>STATUS<br/><b className="status">{o.status}</b></span></div>{o.items.map((i,n)=><div className="order-line" key={n}><img src={i.image} alt={i.name}/><div><b>{i.name}</b><small>Qty: {i.quantity} · ₹{i.price.toLocaleString('en-IN')}</small></div></div>)}</article>)}</main>
+}

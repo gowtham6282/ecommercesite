@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom'; import { useStore } from '../store/StoreContext'; import ProductCard from '../components/ProductCard';
+export default function Wishlist(){const {wishlist}=useStore();return <main className="page"><small className="eyebrow">SAVED FOR LATER</small><h2>Your wishlist</h2>{wishlist.length?<div className="product-grid">{wishlist.map(p=><ProductCard key={p._id} product={p}/>)}</div>:<div className="empty"><p>Your wishlist is empty.</p><Link to="/" className="primary-btn inline-btn">Explore products</Link></div>}</main>}
