@@ -5,8 +5,14 @@ import dotenv from 'dotenv';
 import authRoutes from './routes/authRoutes.js';
 import productRoutes from './routes/productRoutes.js';
 import orderRoutes from './routes/orderRoutes.js';
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 dotenv.config();
 const app = express();
+if (!process.env.MONGO_URI) {
+  console.error('MONGO_URI is not configured. Create backend/.env from backend/.env.example.');
+  process.exit(1);
+}
 app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
 app.use(express.json());
 app.get('/api/health', (_, res) => res.json({ status: 'ok', message: 'Amazon Clone API is running' }));

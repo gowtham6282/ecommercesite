@@ -1,9 +1,10 @@
 import { Router } from 'express';
 import { createOrder, myOrders, allOrders, updateOrder } from '../controllers/orderController.js';
 import { protect, adminOnly } from '../middleware/auth.js';
+import asyncHandler from '../middleware/asyncHandler.js';
 const router = Router();
-router.post('/', protect, createOrder);
-router.get('/mine', protect, myOrders);
-router.get('/', protect, adminOnly, allOrders);
-router.put('/:id', protect, adminOnly, updateOrder);
+router.post('/', protect, asyncHandler(createOrder));
+router.get('/mine', protect, asyncHandler(myOrders));
+router.get('/', protect, adminOnly, asyncHandler(allOrders));
+router.put('/:id', protect, adminOnly, asyncHandler(updateOrder));
 export default router;

@@ -37,6 +37,7 @@ npm run dev
 ```
 
 The API runs at `http://localhost:5000`. Test `http://localhost:5000/api/health`.
+Seed data is stored in `backend/database.json`; edit this file to change the default products or demo admin details.
 
 **Demo admin:** `admin@example.com`  
 **Password:** `Admin123!`
